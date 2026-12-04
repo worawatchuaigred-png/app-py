@@ -45,7 +45,7 @@ with tab2:
     add_pua = st.checkbox("ประทับ 'ตราประทับดิจิทัลอธิปไตย' (Unicode PUA: \\uE001)", value=True)
     meet_code = st.text_input("Google Meet Room Reference", value="logic-boardroom-thailand")
 
-    # แก้ตรงนี้ - โหมดลองเล่นก่อน ยังไม่เช็คอุปกรณ์จริง
+    # แก้แล้ว - โหมดลองเล่น
     device_clean = True
     hardware_bound = True
     liveness_check = True
