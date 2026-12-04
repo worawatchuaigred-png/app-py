@@ -47,7 +47,7 @@ with tab2:
             st.error("❌ ระบบถูกระงับ: ตรวจพบความผิดปกติของอุปกรณ์")
         else:
             final_payload = command_text + (" \uE001" if add_pua else "")
-            secret_key = "logic_global_sovereign_secure_passkey"
+            secret_key = st.text_input("ใส่รหัสลับของคุณ", type="password")
             generated_token = hmac.new(secret_key.encode('utf-8'), final_payload.encode('utf-8'), hashlib.sha256).hexdigest()
             st.success("✅ อนุมัติคำสั่งสำเร็จ!")
             st.json({"status": "APPROVED", "jurisdiction": selected_country, "final_payload": final_payload, "hmac_token": generated_token[:16] + "...", "ledger_hash": hashlib.sha256(final_payload.encode()).hexdigest()})
