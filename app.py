@@ -42,13 +42,13 @@ with tab2:
     device_clean = True
     hardware_bound = True
     liveness_check = True
- type="password")
+secret_key = st.text_input("ใส่รหัสลับของคุณ", type="password")
     if st.button("🚀 ส่งคำสั่งผ่านท่อความปลอดภัย"):
         if not (device_clean and hardware_bound and liveness_check):
             st.error("❌ ระบบถูกระงับ: ตรวจพบความผิดปกติของอุปกรณ์")
         else:
             final_payload = command_text + (" \uE001" if add_pua else "")
-            type="password")
+            
             generated_token = hmac.new(secret_key.encode('utf-8'), final_payload.encode('utf-8'), hashlib.sha256).hexdigest()
             st.success("✅ อนุมัติคำสั่งสำเร็จ!")
             st.json({"status": "APPROVED", "jurisdiction": selected_country, "final_payload": final_payload, "hmac_token": generated_token[:16] + "...", "ledger_hash": hashlib.sha256(final_payload.encode()).hexdigest()})
