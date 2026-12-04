@@ -42,6 +42,7 @@ with tab2:
     device_clean = True
     hardware_bound = True
     liveness_check = True
+secret_key = st.text_input("ใส่รหัสลับของคุณ", type="password")
     if st.button("🚀 ส่งคำสั่งผ่านท่อความปลอดภัย"):
         if not (device_clean and hardware_bound and liveness_check):
             st.error("❌ ระบบถูกระงับ: ตรวจพบความผิดปกติของอุปกรณ์")
